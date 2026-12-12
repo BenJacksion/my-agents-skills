@@ -26,6 +26,7 @@
 - [ontology-modeling 能力域](../domains/ontology-modeling/README.md)：语义建模、映射和本体验证的专项入口
 - [能力目录](capability-catalog.md)
 - [Agent 契约](agent-contracts.md)
+- [可校验任务与条件路由契约](contracts/README.md)：目标修订、证据、交接接收与重试预算
 - [项目级总编排 Agent](agents/software-engineering-orchestrator.md)
 
 ## 软件工程主流程

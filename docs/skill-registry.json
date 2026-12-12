@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "architecture-validation": {
+      "version": "1.1.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/architecture-way/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "unknown-production-evidence"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/architecture-way/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "architecture-way": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/architecture-way/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {
+        "architecture-validation": "1.1.0",
+        "composable-architecture": "1.0.0",
+        "project-design": "1.0.0",
+        "volatility-decomposition": "1.0.0"
+      },
+      "optional_skills": [],
+      "resources": [
+        "domains/architecture-way/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "composable-architecture": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/architecture-way/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [
+        "architecture-validation",
+        "volatility-decomposition"
+      ],
+      "resources": [
+        "domains/architecture-way/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "project-design": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/architecture-way/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "specialist-project-network",
+        "workflow-missing-input"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/architecture-way/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "volatility-decomposition": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/architecture-way/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "boundary-volatility-or-system"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/architecture-way/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "application-five-views": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/enterprise-application-architecture/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "specialist-five-views"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/enterprise-application-architecture/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "cloud-native-delivery": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/enterprise-application-architecture/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/enterprise-application-architecture/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "data-platform-architecture": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/enterprise-application-architecture/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/enterprise-application-architecture/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "distributed-application-architecture": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/enterprise-application-architecture/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "conflict-authority"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/enterprise-application-architecture/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "domain-application-modeling": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/enterprise-application-architecture/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "handoff-product-to-architecture",
+        "conflict-authority"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/enterprise-application-architecture/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "enterprise-application-architecture": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/enterprise-application-architecture/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "conflict-authority"
+      ],
+      "required_skills": {
+        "application-five-views": "1.0.0",
+        "cloud-native-delivery": "1.0.0",
+        "data-platform-architecture": "1.0.0",
+        "distributed-application-architecture": "1.0.0",
+        "domain-application-modeling": "1.0.0",
+        "evolutionary-architecture-modernization": "1.0.0"
+      },
+      "optional_skills": [],
+      "resources": [
+        "domains/enterprise-application-architecture/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "evolutionary-architecture-modernization": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/enterprise-application-architecture/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/enterprise-application-architecture/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "ontology-modeling": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/ontology-modeling/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "boundary-ontology-or-domain",
+        "handoff-semantic-to-implementation",
+        "handoff-feedback-smallest-return",
+        "unknown-ontology-mode"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/ontology-modeling/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "product-assumption-testing": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/product-thinking/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "specialist-experiment"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/product-thinking/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "product-discovery": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/product-thinking/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/product-thinking/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "product-outcomes-metrics": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/product-thinking/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "handoff-product-to-architecture"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/product-thinking/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "product-strategy-prioritization": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/product-thinking/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/product-thinking/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "product-thinking": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/product-thinking/research.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {
+        "product-assumption-testing": "1.0.0",
+        "product-discovery": "1.0.0",
+        "product-outcomes-metrics": "1.0.0",
+        "product-strategy-prioritization": "1.0.0"
+      },
+      "optional_skills": [],
+      "resources": [
+        "domains/product-thinking/research.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "architecture-analysis-mapping": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/system-architecture-product-design/book-summary.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/system-architecture-product-design/book-summary.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "architecture-concept-development": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/system-architecture-product-design/book-summary.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/system-architecture-product-design/book-summary.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "architecture-decision-optimization": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/system-architecture-product-design/book-summary.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/system-architecture-product-design/book-summary.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "architecture-strategy-governance": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/system-architecture-product-design/book-summary.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/system-architecture-product-design/book-summary.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "complex-system-architecture": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/system-architecture-product-design/book-summary.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {
+        "architecture-analysis-mapping": "1.0.0",
+        "architecture-concept-development": "1.0.0",
+        "architecture-decision-optimization": "1.0.0",
+        "architecture-strategy-governance": "1.0.0",
+        "complexity-decomposition": "1.0.0",
+        "system-thinking-emergence": "1.0.0"
+      },
+      "optional_skills": [],
+      "resources": [
+        "domains/system-architecture-product-design/book-summary.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "complexity-decomposition": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/system-architecture-product-design/book-summary.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/system-architecture-product-design/book-summary.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "system-thinking-emergence": {
+      "version": "1.0.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "domains/system-architecture-product-design/book-summary.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "domains/system-architecture-product-design/book-summary.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "engineering-task-discipline": {
+      "version": "1.1.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "orchestration/agent-contracts.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "routing-misleading-term",
+        "workflow-repeat-consistency",
+        "workflow-evidence-inflation",
+        "security-external-instruction"
+      ],
+      "required_skills": {},
+      "optional_skills": [],
+      "resources": [
+        "orchestration/agent-contracts.md",
+        "orchestration/contracts",
+        "docs/security.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "skill-orchestration": {
+      "version": "1.2.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "orchestration/agent-contracts.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "conflict-two-leads",
+        "handoff-assumption-contamination",
+        "workflow-goal-change",
+        "workflow-loop-budget"
+      ],
+      "required_skills": {},
+      "optional_skills": [
+        "architecture-way",
+        "complex-system-architecture",
+        "engineering-task-discipline",
+        "enterprise-application-architecture",
+        "ontology-modeling",
+        "product-thinking",
+        "software-engineering-process"
+      ],
+      "resources": [
+        "orchestration/agent-contracts.md",
+        "orchestration/contracts",
+        "docs/security.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    },
+    "software-engineering-process": {
+      "version": "1.1.0",
+      "status": "draft",
+      "quality": "unassessed",
+      "owner": null,
+      "source": "orchestration/agent-contracts.md",
+      "last_reviewed": null,
+      "compatibility": {
+        "task_contract": 1,
+        "runtime": "Markdown；平台发现与加载需另行验证"
+      },
+      "eval_suite": [
+        "handoff-product-to-architecture",
+        "handoff-semantic-to-implementation",
+        "handoff-feedback-smallest-return",
+        "handoff-rejected"
+      ],
+      "required_skills": {
+        "engineering-task-discipline": "1.1.0"
+      },
+      "optional_skills": [
+        "architecture-analysis-mapping",
+        "architecture-concept-development",
+        "architecture-decision-optimization",
+        "architecture-strategy-governance",
+        "architecture-validation",
+        "architecture-way",
+        "complex-system-architecture",
+        "complexity-decomposition",
+        "composable-architecture",
+        "data-platform-architecture",
+        "domain-application-modeling",
+        "enterprise-application-architecture",
+        "ontology-modeling",
+        "product-assumption-testing",
+        "product-discovery",
+        "product-outcomes-metrics",
+        "product-strategy-prioritization",
+        "product-thinking",
+        "project-design",
+        "skill-orchestration",
+        "system-thinking-emergence",
+        "volatility-decomposition"
+      ],
+      "resources": [
+        "orchestration/agent-contracts.md",
+        "orchestration/contracts",
+        "docs/security.md"
+      ],
+      "replacement": null,
+      "quality_evidence": []
+    }
+  }
+}

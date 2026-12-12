@@ -4,6 +4,8 @@
 
 ## 共享状态
 
+需持久化或自动核对时，使用[最小任务契约](contracts/README.md)及其 Schema；以下是按阶段按需展开的专业上下文，不是第二套序列化格式。`task.question` 对应最小契约的 `task.objective`，`scope` 对应 `task.constraints`，阶段数据继续引用专业产物；迁移时显式映射，不要求局部任务补齐全部字段。
+
 ```yaml
 SoftwareEngineeringState:
   task:

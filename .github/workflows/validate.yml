@@ -28,6 +28,8 @@ jobs:
           uv run --python 3.12 --no-project --with pyyaml==6.0.3 python scripts/validate_repo.py
           uv run --python 3.12 --no-project --with pyyaml==6.0.3 python -m unittest discover -s tests
           python scripts/quantitative_examples.py
+          uv run --python 3.12 --no-project --with pyyaml==6.0.3 python scripts/task_state.py docs/cases/workflow/task.yaml
+          uv run --python 3.12 --no-project --with pyyaml==6.0.3 python scripts/agents_skills.py doctor
       - name: Validate ontology semantics
         run: uv run --python 3.12 --no-project domains/ontology-modeling/skills/ontology-modeling/scripts/verify_example.py
       - name: Build and verify portable directories
@@ -35,6 +37,9 @@ jobs:
           uv run --python 3.12 --no-project --with pyyaml==6.0.3 python scripts/bundle_skills.py --bundle repository --output .tmp/bundles/repository
           uv run --python 3.12 --no-project --with pyyaml==6.0.3 python scripts/bundle_skills.py --bundle ontology-modeling --output .tmp/bundles/ontology-modeling
           uv run --python 3.12 --no-project --with pyyaml==6.0.3 python scripts/bundle_skills.py --verify .tmp/bundles/repository
+          uv run --python 3.12 --no-project --with pyyaml==6.0.3 python scripts/bundle_skills.py --bundle selection --skill product-discovery --output .tmp/bundles/discovery
+          uv run --python 3.12 --no-project --with pyyaml==6.0.3 python scripts/agents_skills.py install product-discovery --target .tmp/installed-skills
+          uv run --python 3.12 --no-project --with pyyaml==6.0.3 python scripts/agents_skills.py doctor --target .tmp/installed-skills
       - name: Run from portable directories
         run: |
           cd .tmp/bundles/repository

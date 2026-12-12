@@ -1,0 +1,61 @@
+# 教学状态快照；“通过”只指核对教学输入，不代表真实用户研究。
+schema_version: 1
+task:
+  id: DEMO-001
+  objective: 将已有产品目标交接为应用设计输入
+  revision: 1
+  status: in_progress
+  owner: 当前阶段负责人
+  success_criteria:
+    - 应用设计接收方确认输入足够
+  constraints:
+    - 不实施、不发布
+  stop_conditions:
+    - 接收方确认或指出会改变设计的输入缺口
+inputs:
+  - docs/cases/maintenance/inputs.md
+facts:
+  - id: F-001
+    claim: 教学输入中已列出工单目标
+    evidence_ids: [E-001]
+assumptions:
+  - id: A-001
+    claim: 教学基线可用于初始方案比较
+    owner: 产品负责人
+    validation: 真实研究后确认；当前不据此宣布业务成功
+unknowns:
+  - id: U-001
+    question: 实际系统的读写权威是否与教学输入一致
+    owner: 应用设计负责人
+    resolution: 实施前核对现有接口和数据责任
+evidence:
+  - id: E-001
+    source: docs/cases/maintenance/inputs.md
+    kind: synthetic
+    scope: 仅核对教学输入已有目标
+    revision: 1
+    status: passed
+    result: 已提供教学目标；尚无真实业务基线证据
+deliverables:
+  - id: D-001
+    path: docs/cases/maintenance/deliverables.md
+    description: 已有跨阶段交接教学样例
+verification:
+  - id: V-001
+    criterion: 应用设计接收方确认输入足够
+    status: not_run
+    evidence_ids: []
+    reason: 尚未执行真实接收方核对
+handoff:
+  status: proposed
+  target: enterprise-application-architecture
+  reason: 已有产品教学目标，需要应用设计核对读写权威
+  deliverable_ids: [D-001]
+  assumption_ids: [A-001]
+  unknown_ids: [U-001]
+  verification_ids: [V-001]
+workflow:
+  node: S4-输入核对
+  attempt: 1
+  max_attempts: 2
+  return_reason: ""

@@ -26,7 +26,7 @@ skills:
 ## 执行协议
 
 1. 若任务跨越多个能力域、阶段或交接边界，先加载 `skill-orchestration` 建立最小调度图；再加载 `software-engineering-process` 为任务标记 S0-S8 阶段。单一 Skill 任务跳过额外调度；涉及代码、文档或配置变更时同时加载 `engineering-task-discipline`。
-2. 建立 `SoftwareEngineeringState`，区分事实、假设、证据、决策、风险和未知。
+2. 按当前范围建立 `SoftwareEngineeringState`；需要跨轮持久化时采用[最小任务契约](../contracts/README.md)，区分事实、假设、证据、决策、风险和未知。
 3. 选择一个主 Agent：
    - 产品问题：`product-thinking-lead`；
    - 系统问题：`system-architecture-orchestrator`；
@@ -36,7 +36,7 @@ skills:
 4. 只调用能改变当前决策的专项 Agent，不为填满流程而调用全部能力。
 5. 执行当前阶段质量门；未通过时补证据或回退，不把未决事项伪装成完成。
 6. 输出阶段结果、下一阶段入口、交接数据、风险责任人和复审条件；变更任务还要报告修改范围和验证证据。
-7. 当实现、验证或运行反馈改变上游假设时，回退到最小受影响阶段。
+7. 当实现、验证或运行反馈改变上游假设时，回退到最小受影响阶段。目标变化增加修订并重审通过结论，交接拒收补齐最小输入；没有新证据且超过重试预算时停止原样重试。
 
 ## 阶段责任
 

@@ -8,8 +8,10 @@ from pathlib import Path
 
 try:
     from .validate_repo import capability_roots, validate_markdown, validate_repo
+    from .skill_registry import dependency_files, dependency_order, registry, skill_metadata
 except ImportError:
     from validate_repo import capability_roots, validate_markdown, validate_repo
+    from skill_registry import dependency_files, dependency_order, registry, skill_metadata
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +66,17 @@ def verify_bundle(root):
         errors = validate_markdown(root)
         if not (root / "SKILL.md").is_file() or not (root / "scripts/verify_example.py").is_file():
             errors.append("独立本体 Skill 缺少入口或运行脚本")
+    elif kind == "selection":
+        errors = validate_markdown(root)
+        actual_skills = skill_metadata(root)
+        entries = manifest["dependencies"]
+        expected_skills = [{"name": name, "path": str(data["path"]), "bundle": "selection"}
+                           for name, data in sorted(actual_skills.items())]
+        if manifest["skills"] != expected_skills or entries.keys() != actual_skills.keys():
+            errors.append("选择包 Skill 清单与实际不一致")
+        for name in dependency_order(entries, entries):
+            if entries[name]["version"] != actual_skills[name].get("metadata", {}).get("version"):
+                errors.append(f"选择包版本不一致：{name}")
     else:
         raise ValueError(f"未知分发类型：{kind}")
     if errors:
@@ -71,16 +84,24 @@ def verify_bundle(root):
     return manifest
 
 
-def build_bundle(source, output, kind):
+def build_bundle(source, output, kind, names=None):
     if Path(output).is_symlink():
         raise ValueError("目标不能是符号链接")
     source, output = Path(source).resolve(), Path(output).resolve()
     base = source / ONTOLOGY if kind == "ontology-modeling" else source
-    if kind not in ("repository", "ontology-modeling"):
+    if kind not in ("repository", "ontology-modeling", "selection"):
         raise ValueError(f"未知分发类型：{kind}")
     if output.exists():
         raise ValueError("目标目录已存在，请使用新的输出目录")
-    if kind == "repository":
+    if kind == "selection" and any(output == source / name or output.is_relative_to(source / name)
+                                   for name in REPOSITORY_PATHS):
+        raise ValueError("输出目录不能位于待打包资料内")
+    if kind == "selection":
+        if not names:
+            raise ValueError("选择包至少需要一个 Skill")
+        relative_files, selected_names = dependency_files(source, names)
+        entries = [source / path for path in relative_files]
+    elif kind == "repository":
         entries = [source / name for name in REPOSITORY_PATHS if (source / name).exists()]
     else:
         entries = [base]
@@ -106,7 +127,15 @@ def build_bundle(source, output, kind):
     skills = inventory(source)
     if kind == "ontology-modeling":
         skills = [{**item, "path": "."} for item in skills if item["name"] == kind]
+    elif kind == "selection":
+        skills = [{**item, "bundle": "selection"} for item in skills if item["name"] in selected_names]
+        skills.sort(key=lambda item: item["name"])
     manifest = {"schema_version": 1, "bundle": kind, "skills": skills, "files": hashes}
+    if kind == "selection":
+        entries = registry(source)
+        manifest["requested"] = sorted(set(names))
+        manifest["dependencies"] = {name: {key: entries[name][key] for key in ("version", "required_skills")}
+                                    for name in selected_names}
     (output / MANIFEST).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     verify_bundle(output)
     return manifest
@@ -116,7 +145,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--list", action="store_true", help="列出每个 Skill 的路径与分发方式")
-    mode.add_argument("--bundle", choices=("repository", "ontology-modeling"))
+    mode.add_argument("--bundle", choices=("repository", "ontology-modeling", "selection"))
+    parser.add_argument("--skill", action="append", help="选择包入口，可多次传入")
     mode.add_argument("--verify", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -129,7 +159,7 @@ if __name__ == "__main__":
         else:
             if args.output is None:
                 parser.error("--bundle 需要 --output")
-            manifest = build_bundle(ROOT, args.output, args.bundle)
+            manifest = build_bundle(ROOT, args.output, args.bundle, args.skill)
             print(f"已生成：{args.output}，{len(manifest['files'])} 个文件；引用与哈希校验通过")
     except (ValueError, OSError, KeyError, TypeError) as exc:
         parser.exit(1, f"分发失败：{exc}\n")

@@ -207,6 +207,24 @@ def validate_repo(root):
 
     errors.extend(validate_markdown(root))
 
+    # 按需导入，避免台账读取工具与仓库发现函数形成初始化循环。
+    try:
+        from .skill_registry import validate_registry
+    except ImportError:
+        from skill_registry import validate_registry
+    errors.extend(validate_registry(root))
+    snapshot = root / "docs/cases/workflow/task.yaml"
+    schema = root / "orchestration/contracts/task.schema.json"
+    if schema.exists():
+        try:
+            from .task_state import load, validate_state
+        except ImportError:
+            from task_state import load, validate_state
+        try:
+            errors.extend(f"任务样例：{item}" for item in validate_state(load(snapshot), schema_path=schema))
+        except (ValueError, OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+            errors.append(f"任务样例：{exc}")
+
     index = root / "orchestration/capability-catalog.md"
     if index.is_file():
         text = index.read_text()

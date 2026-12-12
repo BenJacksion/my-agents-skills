@@ -1,6 +1,8 @@
 ---
 name: ontology-modeling
 description: 从能力问题和业务决策建立概念、身份、关系与规则，并按知识工程 RDF/OWL/SHACL 或 Palantir 对象—关系—行动模式建模与验证。适用于语义集成、知识图谱本体、Foundry Ontology 和两种模型的映射；不用于仅设计数据库表、应用分层或泛泛整理名词。
+metadata:
+  version: "1.0.0"
 ---
 
 # 本体建模
