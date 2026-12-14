@@ -4,7 +4,7 @@
 
 ## 从哪里开始
 
-已有明确问题时，直接选择专项 Skill；需要跨多个专业问题收敛时，再使用综合入口。下表中的链路可按已有证据和任务范围裁剪。
+先确定这次要交付什么。单个问题直接用专项 Skill；同一能力域内需要综合判断时，用下表的综合入口。需要从一个阶段交接到下一阶段时，查[流程能力目录](orchestration/capability-catalog.md)。
 
 | 当前问题 | 能力域与综合入口 | 常用专项 |
 | --- | --- | --- |
@@ -15,7 +15,18 @@
 | 概念、身份、关系和规则如何统一 | [本体建模](domains/ontology-modeling/README.md) / `$ontology-modeling` | RDF/OWL/SHACL、对象—关系—行动、跨模型映射 |
 | 工作跨阶段，需明确顺序和交接 | [软件工程流程](orchestration/README.md) / `$software-engineering-process` | 多 Skill 调度、工程任务纪律、阶段门与回退 |
 
-例如：
+### 同一个订单系统，如何选入口
+
+| 这次要解决的问题 | 直接调用 | 交付到哪一步 |
+| --- | --- | --- |
+| 下单、取消和退款分别由谁处理，谁能写订单状态？ | [`$domain-application-modeling`](domains/enterprise-application-architecture/skills/domain-application-modeling/SKILL.md) | 列出用例、应用职责和数据写入边界 |
+| 商城和仓库的订单号不同，如何判断两条记录指向同一订单？ | [`$ontology-modeling`](domains/ontology-modeling/skills/ontology-modeling/SKILL.md) | 给出身份判定规则、映射和反例 |
+| 退款政策每次变化都要改三个模块，边界怎么调？ | [`$volatility-decomposition`](domains/architecture-way/skills/volatility-decomposition/SKILL.md) | 根据变更记录定位共同变化的部分，提出边界调整 |
+| 怎样验证部分退款不会重复入账？ | [`$architecture-validation`](domains/architecture-way/skills/architecture-validation/SKILL.md) | 给出验证场景、通过条件和所需证据 |
+
+如果只需把已确认的订单流程画成图，可直接使用当前环境的绘图工具。只有流程中的职责或规则仍待决策时，才需要补充建模。
+
+### 调用示例
 
 - “使用 `$product-assumption-testing`，识别这个方案的高风险假设，设计一周内可完成的验证。”
 - “使用 `$volatility-decomposition`，根据这些历史变更检查模块边界，给出最小调整与验证方式。”
