@@ -25,7 +25,7 @@ skills:
 
 ## 执行协议
 
-1. 若任务跨越多个能力域、阶段或交接边界，先加载 `skill-orchestration` 建立最小调度图；再加载 `software-engineering-process` 为任务标记 S0-S8 阶段。单一 Skill 任务跳过额外调度；涉及代码、文档或配置变更时同时加载 `engineering-task-discipline`。
+1. 只有任务跨越多个能力域、阶段或交接边界时才加载 `skill-orchestration` 和 `software-engineering-process`。单一 Skill 任务跳过额外调度；涉及代码、文档或配置变更时按需使用 `engineering-task-discipline`。
 2. 按当前范围建立 `SoftwareEngineeringState`；需要跨轮持久化时采用[最小任务契约](../contracts/README.md)，区分事实、假设、证据、决策、风险和未知。
 3. 选择一个主 Agent：
    - 产品问题：`product-thinking-lead`；

@@ -407,7 +407,7 @@
       "quality_evidence": []
     },
     "architecture-analysis-mapping": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "draft",
       "quality": "unassessed",
       "owner": null,
@@ -499,12 +499,12 @@
       },
       "eval_suite": [],
       "required_skills": {
-        "architecture-analysis-mapping": "1.0.0",
+        "architecture-analysis-mapping": "1.0.1",
         "architecture-concept-development": "1.0.0",
         "architecture-decision-optimization": "1.0.0",
         "architecture-strategy-governance": "1.0.0",
         "complexity-decomposition": "1.0.0",
-        "system-thinking-emergence": "1.0.0"
+        "system-thinking-emergence": "1.0.1"
       },
       "optional_skills": [],
       "resources": [
@@ -534,7 +534,7 @@
       "quality_evidence": []
     },
     "system-thinking-emergence": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "draft",
       "quality": "unassessed",
       "owner": null,
@@ -554,7 +554,7 @@
       "quality_evidence": []
     },
     "engineering-task-discipline": {
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "draft",
       "quality": "unassessed",
       "owner": null,
@@ -633,7 +633,7 @@
         "handoff-rejected"
       ],
       "required_skills": {
-        "engineering-task-discipline": "1.1.0"
+        "engineering-task-discipline": "1.1.1"
       },
       "optional_skills": [
         "architecture-analysis-mapping",
