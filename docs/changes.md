@@ -1,5 +1,9 @@
 # 变更记录
 
+## 2026-12-16 工程任务与技能交接
+
+engineering-task-discipline 1.1.2 收窄自动触发范围，skill-orchestration 1.2.1 按下游需要传递信息。调用名、持久化契约和安全要求保持兼容。
+
 ## 2026-12-16 按交付范围调整技能
 
 engineering-task-discipline 1.1.1 按影响澄清。architecture-analysis-mapping 和 system-thinking-emergence 1.0.1 允许专项按需输出，保留完整分析契约。同步编排入口与依赖版本。模型行为评估未运行。

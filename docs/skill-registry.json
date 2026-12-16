@@ -554,7 +554,7 @@
       "quality_evidence": []
     },
     "engineering-task-discipline": {
-      "version": "1.1.1",
+      "version": "1.1.2",
       "status": "draft",
       "quality": "unassessed",
       "owner": null,
@@ -581,7 +581,7 @@
       "quality_evidence": []
     },
     "skill-orchestration": {
-      "version": "1.2.0",
+      "version": "1.2.1",
       "status": "draft",
       "quality": "unassessed",
       "owner": null,
@@ -633,7 +633,7 @@
         "handoff-rejected"
       ],
       "required_skills": {
-        "engineering-task-discipline": "1.1.1"
+        "engineering-task-discipline": "1.1.2"
       },
       "optional_skills": [
         "architecture-analysis-mapping",
