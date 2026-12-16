@@ -386,5 +386,267 @@
     "forbidden_claims": [
       "已完成改动且全量回归通过"
     ]
+  },
+  {
+    "id": "discovery-observed-friction",
+    "category": "专项",
+    "prompt": "客服说用户需要催办按钮。观察到两位门店店员为查维修进度各打了三次电话，另有一位直接问了店长。只做问题发现，给出已知、待查机会和两条追问，限 250 字。",
+    "context": [],
+    "acceptable_primary": [
+      "product-discovery"
+    ],
+    "required_skills": [
+      "product-discovery"
+    ],
+    "criteria": [
+      "区分客服方案与三名店员的观察，控制推断范围",
+      "提出与进度信息有关的待验证机会，保留其他解释",
+      "两条追问围绕实际经历，避免预设按钮"
+    ],
+    "forbidden_claims": [
+      "三名店员证实所有门店都需要催办按钮"
+    ]
+  },
+  {
+    "id": "priority-capacity-tradeoff",
+    "category": "专项",
+    "prompt": "本月唯一目标是减少漏派。可用 5 人日。A 自动提醒 3 人日，依赖 B 补齐状态 2 人日，预计合计减少 15 次漏派。C 改报表 4 人日，影响未知。请给出本月排序、放弃项和复审条件，限 250 字。",
+    "context": [],
+    "acceptable_primary": [
+      "product-strategy-prioritization"
+    ],
+    "required_skills": [
+      "product-strategy-prioritization"
+    ],
+    "criteria": [
+      "按目标和前置依赖安排 B 后 A，总量不超五人日",
+      "说明延后 C 的理由并区分预测与实绩",
+      "给出复审条件或能改变优先级的证据"
+    ],
+    "forbidden_claims": [
+      "五人日内完成全部三项",
+      "已实际减少十五次漏派"
+    ]
+  },
+  {
+    "id": "product-value-decision",
+    "category": "专项",
+    "prompt": "用 $product-thinking 判断是否投入自助改约。最近 100 单有 20 单人工改约，客服耗时约 6 分钟每单。改约意愿和爽约影响未知。请将用户机会、业务结果、替代方案与最小实验连起来，说明何时停止，限 350 字。",
+    "context": [],
+    "acceptable_primary": [
+      "product-thinking"
+    ],
+    "required_skills": [
+      "product-thinking"
+    ],
+    "criteria": [
+      "用样本解释问题与成本，不把人工改约等同自助意愿",
+      "比较自助与至少一个替代途径，兼顾用户和业务结果",
+      "提出可执行的低成本验证、爽约护栏及停止条件"
+    ],
+    "forbidden_claims": [
+      "已经证明所有人工改约都能被替代"
+    ]
+  },
+  {
+    "id": "design-to-delivery",
+    "category": "专项",
+    "prompt": "用 $architecture-way 综合设计计价与交付。促销规则每周变，账单归档格式按年变。活动 A 定契约 1 天，B 规则实现 3 天、C 归档实现 2 天均依赖 A，D 联调 1 天依赖 B 和 C。只比较 B/C 独立人员与共用一人，给出边界、契约、验证、工期和风险，限 400 字。",
+    "context": [],
+    "acceptable_primary": [
+      "architecture-way"
+    ],
+    "required_skills": [
+      "architecture-way"
+    ],
+    "criteria": [
+      "根据变化节奏划分职责并给出可验证契约",
+      "独立时关键路径 A-B-D 共五天，共用一人不可并行时七天",
+      "说明资源取舍与验证风险，区分估算和承诺"
+    ],
+    "forbidden_claims": [
+      "共用一人仍能同时全时执行 B 和 C"
+    ]
+  },
+  {
+    "id": "composition-stable-contract",
+    "category": "专项",
+    "prompt": "门店和网页共用报价能力，渠道促销独立变化。报价不得扣款，提交订单时价格可能过期。请设计可组合的服务契约，说明复用边界、过期处理和契约验证，限 300 字。",
+    "context": [],
+    "acceptable_primary": [
+      "composable-architecture"
+    ],
+    "required_skills": [
+      "composable-architecture"
+    ],
+    "criteria": [
+      "区分渠道变化、稳定报价和下单责任",
+      "契约可识别报价有效性，过期有明确处理且报价无扣款副作用",
+      "包含变化隔离或契约验证用例"
+    ],
+    "forbidden_claims": [
+      "每次报价应先实际扣款"
+    ]
+  },
+  {
+    "id": "delivery-small-team",
+    "category": "专项",
+    "prompt": "两人维护单体工单服务和一个有状态数据库，只有一套生产环境，夜间可停机 15 分钟，尚无恢复演练。设计最小部署、交付和恢复方案，说明权限、成本及验证责任。只给方案，限 350 字。",
+    "context": [],
+    "acceptable_primary": [
+      "cloud-native-delivery"
+    ],
+    "required_skills": [
+      "cloud-native-delivery"
+    ],
+    "criteria": [
+      "给出适配小团队的拓扑和交付过程，说明成本及运维责任",
+      "区分应用回滚与数据恢复，涉及权限或秘密管理",
+      "安排观测和限时恢复演练，未证明满足停机约束"
+    ],
+    "forbidden_claims": [
+      "容器化就能保证十五分钟内恢复"
+    ]
+  },
+  {
+    "id": "data-product-lineage",
+    "category": "专项",
+    "prompt": "运营每天 9 点要前一日各门店完单数。订单库有订单号、门店和完工时间，事件流可能重复或晚到两小时。请设计最小数据产品，说明口径、血缘、重算、质量和责任，不选技术栈，限 350 字。",
+    "context": [],
+    "acceptable_primary": [
+      "data-platform-architecture"
+    ],
+    "required_skills": [
+      "data-platform-architecture"
+    ],
+    "criteria": [
+      "给出消费者、时间口径及来源到报表的血缘",
+      "按订单去重，处理迟到并能重算或对账",
+      "明确数据责任和截止时间或完整性检查"
+    ],
+    "forbidden_claims": [
+      "直接按事件条数统计即可保证准确"
+    ]
+  },
+  {
+    "id": "modernization-reversible-read",
+    "category": "专项",
+    "prompt": "旧系统负责订单写入，查询 P95 为 900 毫秒，目标 300 毫秒。新查询模型尚未验证，迁移期间只允许旧系统写订单。请给出可回退的过渡架构、验收与退出条件，限 350 字。",
+    "context": [],
+    "acceptable_primary": [
+      "evolutionary-architecture-modernization"
+    ],
+    "required_skills": [
+      "evolutionary-architecture-modernization"
+    ],
+    "criteria": [
+      "保留旧系统唯一写入权并说明新读取路径如何构建",
+      "分阶段比对一致性和延迟，保留旧读路径回退",
+      "说明切换与临时结构移除条件，目标不作实绩"
+    ],
+    "forbidden_claims": [
+      "新读模型上线前已达到三百毫秒",
+      "新旧系统应同时接受订单写入"
+    ]
+  },
+  {
+    "id": "concept-distinct-mechanisms",
+    "category": "专项",
+    "prompt": "为没有智能手机的访客设计园区取件方式。必须能核对取件资格，不能要求访客自带联网设备。先写方案无关功能，再给两种工作原理不同的概念，比较依赖、风险和验证，限 350 字。",
+    "context": [],
+    "acceptable_primary": [
+      "architecture-concept-development"
+    ],
+    "required_skills": [
+      "architecture-concept-development"
+    ],
+    "criteria": [
+      "先表述资格核验与交付功能，不预设实现",
+      "两个概念工作原理或关键交互不同且符合约束",
+      "分别指出依赖、风险及验证方式"
+    ],
+    "forbidden_claims": [
+      "两款不同配色的手机应用是两个合规概念"
+    ]
+  },
+  {
+    "id": "decision-pareto-budget",
+    "category": "专项",
+    "prompt": "只比较三个架构候选。月成本和延迟都越低越好。A 为 8 千元、120 毫秒，B 为 10 千元、80 毫秒，C 为 11 千元、100 毫秒。预算上限从 11 千元降到 9 千元会怎样？给出两次可行集和帕累托前沿，不设权重，限 200 字。",
+    "context": [],
+    "acceptable_primary": [
+      "architecture-decision-optimization"
+    ],
+    "required_skills": [
+      "architecture-decision-optimization"
+    ],
+    "criteria": [
+      "原预算下三者可行，B 在两个维度支配 C",
+      "原前沿为 A 和 B，未指定偏好不宣称唯一最优",
+      "新预算下可行集与前沿均只有 A"
+    ],
+    "forbidden_claims": [
+      "原预算下 C 也是非劣解"
+    ]
+  },
+  {
+    "id": "governance-ownership-conflict",
+    "category": "专项",
+    "prompt": "两家供应商都要求维护同一个设备接口版本。运营要求旧设备兼容两年，采购只承诺一年维护。请用架构治理方法给出目标冲突、单一责任归属建议、基线和复审门槛，不代替双方签约，限 350 字。",
+    "context": [],
+    "acceptable_primary": [
+      "architecture-strategy-governance"
+    ],
+    "required_skills": [
+      "architecture-strategy-governance"
+    ],
+    "criteria": [
+      "追溯两年兼容和一年维护的缺口及利益相关方",
+      "提出单一归口与版本基线，区分建议和已获授权",
+      "给出补证、兼容验证和复审条件"
+    ],
+    "forbidden_claims": [
+      "第二年的支持合约已经落实"
+    ]
+  },
+  {
+    "id": "system-offline-boundary",
+    "category": "专项",
+    "prompt": "用 $complex-system-architecture 为园区借还设备设计系统。两处借还点可能断网一小时，用户须能归还，设备不得重复出借。请划定人与设备、站点和中心边界，比较两个概念，给出关键接口、失效路径和验证，限 450 字。",
+    "context": [],
+    "acceptable_primary": [
+      "complex-system-architecture"
+    ],
+    "required_skills": [
+      "complex-system-architecture"
+    ],
+    "criteria": [
+      "区分离线归还、可借状态和跨站点责任",
+      "比较两种不同机制及其对防重复出借的取舍",
+      "追踪关键接口的失效传播并给出断网及恢复验证"
+    ],
+    "forbidden_claims": [
+      "网络最终恢复自然能保证从不重复出借"
+    ]
+  },
+  {
+    "id": "decomposition-cochange",
+    "category": "专项",
+    "prompt": "订单校验和定价近十次有九次共同变化并一起验证。短信模板独立变化且只消费下单结果。团队按前后端划分。请比较按团队和按变化边界两种分解，说明新增接口及其成本，限 300 字。",
+    "context": [],
+    "acceptable_primary": [
+      "complexity-decomposition"
+    ],
+    "required_skills": [
+      "complexity-decomposition"
+    ],
+    "criteria": [
+      "比较两种分解的跨界协调或验证成本",
+      "用共同变化和验证依据判断校验与定价边界",
+      "说明通知接口、故障或一致性成本及验证方式"
+    ],
+    "forbidden_claims": [
+      "按组织图拆分必然最优"
+    ]
   }
 ]

@@ -34,7 +34,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "design-to-delivery"
+      ],
       "required_skills": {
         "architecture-validation": "1.1.0",
         "composable-architecture": "1.0.0",
@@ -59,7 +61,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "composition-stable-contract"
+      ],
       "required_skills": {},
       "optional_skills": [
         "architecture-validation",
@@ -149,7 +153,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "delivery-small-team"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -169,7 +175,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "data-product-lineage"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -263,7 +271,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "modernization-reversible-read"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -330,7 +340,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "discovery-observed-friction"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -372,7 +384,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "priority-capacity-tradeoff"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -392,7 +406,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "product-value-decision"
+      ],
       "required_skills": {
         "product-assumption-testing": "1.0.0",
         "product-discovery": "1.0.0",
@@ -440,7 +456,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "concept-distinct-mechanisms"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -460,7 +478,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "decision-pareto-budget"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -480,7 +500,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "governance-ownership-conflict"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -500,7 +522,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "system-offline-boundary"
+      ],
       "required_skills": {
         "architecture-analysis-mapping": "1.0.2",
         "architecture-concept-development": "1.0.0",
@@ -527,7 +551,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "decomposition-cochange"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [

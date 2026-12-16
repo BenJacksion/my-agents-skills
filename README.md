@@ -91,7 +91,7 @@ uv run --no-project --with pyyaml==6.0.3 python -m unittest discover -s tests
 | 了解各能力如何共同完成任务 | [跨域工单案例](docs/cases/maintenance/inputs.md)，包括局部与跨阶段入口 |
 | 了解产物应写到什么程度 | [决策、验证和交接样例](docs/cases/maintenance/deliverables.md) |
 | 复算项目网络与架构权衡 | [定量案例](docs/cases/maintenance/quantitative.md) |
-| 判断 Skill 的实际执行质量 | [行为场景与评估工具](docs/evaluation.md)、[真实单模型评估](docs/evaluations/2026-12-12-codex.md)，结构检查与行为结果分开报告 |
+| 判断 Skill 的实际执行质量 | [行为场景与评估工具](docs/evaluation.md)、[近期行为评估](docs/evaluations/2026-12-16-codex.md)，结构检查与行为结果分开报告 |
 | 检查依赖、安装、升级和回滚 | [依赖与本地分发](docs/distribution.md)，支持完整包、独立本体包和按需闭包包 |
 | 维护跨轮状态与交接 | [任务与条件路由契约](orchestration/contracts/README.md)和[教学快照](docs/cases/workflow/task.yaml) |
 | 管理质量、权限和失败改进 | [生命周期与质量治理](docs/governance.md)、[安全规则](docs/security.md)和[优化实施对照](docs/optimization-progress.md) |

@@ -1,5 +1,9 @@
 # 本轮验证记录
 
+## 2026-12-16 补充模型行为评估
+
+下节记录的待评估项已完成。原定 9 项和新增 13 项共 22 项通过，逐项回答、加载轨迹与评审结果经两份本地归档复算。当前场景集共 40 项，本轮未重跑其余 18 项。详见[范围与例外](evaluations/2026-12-16-codex.md)。
+
 ## 2026-12-16 交接验收与按范围执行
 
 - 通过。本地使用 `uv run --offline --no-project --with pyyaml==6.0.3 python -B` 运行 `scripts/validate_repo.py`、`-m unittest discover -s tests`、`scripts/task_state.py docs/cases/workflow/task.yaml`、`scripts/agents_skills.py doctor` 和 `scripts/quantitative_examples.py`。统一检查覆盖 28 个 Skill、14 个 Agent，78 项回归通过，其中 16 项检查任务状态。
