@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | P0 | 单一 Schema 内复用任务、证据、决策与交接定义；不新增重复顶层规范 | [任务契约与转换规则](../orchestration/contracts/README.md)、[教学快照](cases/workflow/task.yaml)、[反例测试](../tests/test_task_state.py) |
 | P0 | 已有产物复用、拒收恢复、目标修订、最小回退、重试预算 | 原有三个流程 Skill 和[条件路由表](../orchestration/contracts/README.md#条件路由与回退) |
-| P0 | 增加十类故障场景与失败回归材料，记录并修复三项真实失败 | [22 个场景](../tests/evals/cases.json)、[合成与观测失败库](../tests/evals/failures.json) |
+| P0 | 增加十类故障场景与失败回归材料，记录并修复三项真实失败 | [行为场景集](../tests/evals/cases.json)、[合成与观测失败库](../tests/evals/failures.json) |
 | P1 | 生命周期、质量等级、责任人、来源、版本、评审与场景关联 | [治理规则](governance.md)、[28 项维护台账](skill-registry.json)；未评审项保持未知 |
 | P1 | 自主执行、现有授权、外部输入、敏感数据和停止条件 | [安全规则](security.md)及对应故障场景 |
 | P1 | 多 Skill 行为与交接评审、保真度记录 | [真实评估报告](evaluations/2026-12-12-codex.md)：19/22 → 22/22，维护会话复核；独立审核未完成 |

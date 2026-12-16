@@ -1,5 +1,11 @@
 # 本轮验证记录
 
+## 2026-12-16 交接验收与按范围执行
+
+- 通过。本地使用 `uv run --offline --no-project --with pyyaml==6.0.3 python -B` 运行 `scripts/validate_repo.py`、`-m unittest discover -s tests`、`scripts/task_state.py docs/cases/workflow/task.yaml`、`scripts/agents_skills.py doctor` 和 `scripts/quantitative_examples.py`。统一检查覆盖 28 个 Skill、14 个 Agent，78 项回归通过，其中 16 项检查任务状态。
+- 结构校验覆盖 27 个行为场景。当前版本尚未在独立模型会话中执行和评审。旧版 22 个场景的成绩仅用于历史追溯，发布和安装同步仍受此限制。
+- 转换检查依赖相邻快照和 `--previous`。证据真实性、授权范围和交接身份仍需核实。
+
 ## 2026-12-12：真实行为评估与失败修复
 
 本节是下方“协议、治理和维护工具”交付后的继续验证，替代其中关于真实模型尚未运行的当前状态；历史记录保留。环境为本机 `codex-cli 0.169.0`、模型 `gpt-6.1-sol`，工具使用 Python 3.12.13、PyYAML 6.0.3。

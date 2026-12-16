@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | S0 任务受理 | `software-engineering-process` | 问题分类、当前阶段、范围、决策人和成功标准 |
 | S0-S8 元技能调度 | `skill-orchestration` | Skill/Agent 选择、依赖顺序、交接状态、质量门和回退 |
-| S0-S8 任务执行规范 | `engineering-task-discipline` | 假设澄清、最小修改、验证证据和中文交付 |
+| S0-S8 按需制定执行约束 | `engineering-task-discipline` | 验收标准、跨模块变更范围与验证证据 |
 | S1 产品发现与决策 | `product-thinking`、`product-discovery`、`product-outcomes-metrics`、`product-assumption-testing`、`product-strategy-prioritization` | 用户问题、机会、结果、假设、实验和优先级 |
 | S2 系统理解与治理 | `system-thinking-emergence`、`architecture-analysis-mapping`、`architecture-strategy-governance` | 系统边界、实体关系、利益相关者、价值、约束和现状映射 |
 | S2/S4/S7-S8 语义与本体专项 | `ontology-modeling` | 能力问题、共享词汇、身份/关系/规则、数据映射、语义验证和版本演进 |
@@ -16,7 +16,7 @@
 | S4 企业应用架构 | `enterprise-application-architecture`、`domain-application-modeling`、`application-five-views`、`evolutionary-architecture-modernization` | 用例、领域、接口、数据/存储、开发、运行、物理五视图、目标/过渡架构 |
 | S4 分布式与平台专项 | `distributed-application-architecture`、`cloud-native-delivery`、`data-platform-architecture` | 分布式机制、物理拓扑、云交付、数据血缘/API、平台治理方案 |
 | S5 软件结构与项目设计 | `architecture-way`、`volatility-decomposition`、`composable-architecture`、`project-design` | 易变性边界、服务契约、项目网络、关键路径、时间/成本/风险选项 |
-| S6 实现与集成 | 项目工程团队执行，`engineering-task-discipline` 约束变更与验证 | 代码变更、测试与集成结果、未验证项 |
+| S6 实现与集成 | 项目工程团队按项目规范执行，跨模块协调按需引用任务执行规范 | 代码变更、测试与集成结果、未验证项 |
 | S5/S7 架构验证 | `architecture-validation` | 关键行为、契约、质量属性、架构和项目设计的验证证据 |
 | S7/S8 结果与反馈 | `product-outcomes-metrics`、`product-assumption-testing`、`evolutionary-architecture-modernization`、`project-design` | 发布结果、实验反馈、剩余风险、架构复审和下一轮计划 |
 

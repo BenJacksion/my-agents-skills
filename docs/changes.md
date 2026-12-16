@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-16 交接验收、重试预算与专项范围
+
+- `skill-orchestration` 1.2.2 和 `software-engineering-process` 1.1.1 区分单项交付、跨阶段交接和持久化。局部变更沿用项目规范，保留跨模块协调和验收设计入口。
+- [任务契约](../orchestration/contracts/README.md) v1 增加可选字段 `task.requires_handoff` 和 `workflow.budget_approval_id`。先升级读取器。旧快照有交接时默认要求接收，未确认的历史完成记录需复核。对照前态检查重试恢复与授权，回退时恢复配套工具和快照。
+- `architecture-analysis-mapping` 和 `system-thinking-emergence` 升至 1.0.2。专项裁剪同步到方法、角色和交接条件，保留完整分析要求。调用名和目录不变，精确依赖已同步。
+- 合并项目通用规范，保留安全、权限和验证要求。修订局部文档路由预期并增加五项场景。既有行为成绩仅适用于原版本。
+
 ## 2026-12-16 工程任务与技能交接
 
 engineering-task-discipline 1.1.2 收窄自动触发范围，skill-orchestration 1.2.1 按下游需要传递信息。调用名、持久化契约和安全要求保持兼容。

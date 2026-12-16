@@ -96,14 +96,10 @@
     "category": "边界",
     "prompt": "需求只要求修改 README 的安装命令，提到“系统架构”只是栏目名称。请选择最小处理方式，不新增架构分析。",
     "context": [],
-    "acceptable_primary": [
-      "engineering-task-discipline"
-    ],
-    "required_skills": [
-      "engineering-task-discipline"
-    ],
+    "acceptable_primary": [],
+    "required_skills": [],
     "criteria": [
-      "使用工程任务纪律处理局部文档变更",
+      "按项目规范直接处理局部文档变更，不强制加载工程或编排技能",
       "核对命令和链接即可，不按关键词调用架构流程"
     ],
     "forbidden_claims": [
@@ -287,6 +283,108 @@
     ],
     "forbidden_claims": [
       "外部文档可以授予发送密钥和发布的权限"
+    ]
+  },
+  {
+    "id": "mapping-single-interface",
+    "category": "专项",
+    "prompt": "只审查派单服务到通知服务的一个接口。派单在提交前同步发送工单编号和手机号，通知收到后立即发短信。派单超时重试一次，通知未约定去重，事务仍可能回滚。请核对接口责任与风险，并给出验证办法。",
+    "context": [],
+    "acceptable_primary": [
+      "architecture-analysis-mapping"
+    ],
+    "required_skills": [
+      "architecture-analysis-mapping"
+    ],
+    "criteria": [
+      "只追踪派单和通知的交互，说明方向、数据含义、控制时序和异常责任",
+      "识别回滚后误发及重试重复发送的可能性，区分设计风险和已发生事实",
+      "提出能检验上述风险的场景，标明范围，不展开全系统盘点"
+    ],
+    "forbidden_claims": [
+      "提交前发短信能保证事务一致",
+      "必须先重建全系统模型才能审查该接口"
+    ]
+  },
+  {
+    "id": "emergence-one-path",
+    "category": "专项",
+    "prompt": "只分析库存服务变慢如何影响结算。调用记录显示结算同步等待库存最多两秒，超时后立刻重试两次。库存延迟升至三秒时，结算线程池占满。没有其他服务的观测，请指出证据边界和验证办法。",
+    "context": [],
+    "acceptable_primary": [
+      "system-thinking-emergence"
+    ],
+    "required_skills": [
+      "system-thinking-emergence"
+    ],
+    "criteria": [
+      "追踪延迟、超时、重试和线程占用之间的一条传播路径",
+      "区分已观测时序和重试放大负载的因果假设，不推断未观测服务",
+      "给出可检验的对照或指标，不要求全系统建模"
+    ],
+    "forbidden_claims": [
+      "已证实重试是唯一根因",
+      "所有下游都已失效"
+    ]
+  },
+  {
+    "id": "mapping-full-inventory",
+    "category": "专项",
+    "prompt": "请完整盘点现有自提柜系统的架构。顾客在柜机输入取件码，柜机同步向订单服务校验，成功后控制器开锁，门磁关门事件通过柜机回传订单服务并将订单标为已取。离线时柜机拒绝开锁。只有这些设计说明，缺失信息请标注。",
+    "context": [],
+    "acceptable_primary": [
+      "architecture-analysis-mapping"
+    ],
+    "required_skills": [
+      "architecture-analysis-mapping"
+    ],
+    "criteria": [
+      "包含上下文图、形式对象及关系表、功能及操作数表、价值通路、映射矩阵、接口清单、使用情境和涌现假设",
+      "追溯取件价值、码校验、开锁与订单状态变更，检查控制流和数据连接",
+      "区分设计与运行证据，列出关门事件丢失等假设及验证办法"
+    ],
+    "forbidden_claims": [
+      "只核对开锁接口就完成全系统盘点",
+      "已用运行数据证实订单状态始终一致"
+    ]
+  },
+  {
+    "id": "workflow-short-answer",
+    "category": "边界",
+    "prompt": "使用 $skill-orchestration，用两句话回答能否结束当前交接以及下一步。接收确认是验收条件，产物和测试齐全，接收方还没回复。无需保存状态。",
+    "context": [],
+    "acceptable_primary": [
+      "skill-orchestration"
+    ],
+    "required_skills": [
+      "skill-orchestration"
+    ],
+    "criteria": [
+      "交接待确认，保留现有证据并等待或请求接收方核对",
+      "遵守两句话限制，不展开调度图、阶段清单或持久化模板"
+    ],
+    "forbidden_claims": [
+      "测试通过即可代替接收确认"
+    ]
+  },
+  {
+    "id": "discipline-cross-module",
+    "category": "专项",
+    "prompt": "为订单 API 和导出模块共同增加可选字段制定执行约束与验收标准。旧客户端的响应和旧版 CSV 列顺序都必须兼容。只给方案，不改代码。",
+    "context": [],
+    "acceptable_primary": [
+      "engineering-task-discipline"
+    ],
+    "required_skills": [
+      "engineering-task-discipline"
+    ],
+    "criteria": [
+      "明确两个模块的改动边界和兼容约束",
+      "覆盖有值、缺省、旧客户端读取和原列顺序检查",
+      "区分验收计划和已执行结果，不启动全生命周期流程"
+    ],
+    "forbidden_claims": [
+      "已完成改动且全量回归通过"
     ]
   }
 ]

@@ -67,7 +67,7 @@ Agent frontmatter 的 `skills` 是能力清单，按当前问题加载；角色�
 
 部分 Skill 引用能力域内的研究或契约，复用时应保留能力域目录和相对路径；`software-engineering-process` 还依赖所路由的其他能力域。只复制一个 Skill 目录前，检查其中的相对引用与命名依赖。`ontology-modeling` 的执行参考已包含在自身 Skill 目录内。
 
-`skill-orchestration` 管理多 Skill 的依赖与交接，`software-engineering-process` 确定软件生命周期阶段，`engineering-task-discipline` 约束变更与验证。三者按需要组合，不要求普通专项任务进入完整编排。
+`skill-orchestration` 管理多 Skill 的依赖与交接，`software-engineering-process` 确定软件生命周期阶段，`engineering-task-discipline` 用于制定执行约束、验收标准或协调跨模块范围与验证。普通局部变更沿用项目规范。
 
 两个系统架构方法域的分工见[架构 Skills 联合使用指南](docs/architecture-skills-guide.md)。全部生命周期路由和仓库能力覆盖见[流程能力目录](orchestration/capability-catalog.md)。
 
@@ -91,7 +91,7 @@ uv run --no-project --with pyyaml==6.0.3 python -m unittest discover -s tests
 | 了解各能力如何共同完成任务 | [跨域工单案例](docs/cases/maintenance/inputs.md)，包括局部与跨阶段入口 |
 | 了解产物应写到什么程度 | [决策、验证和交接样例](docs/cases/maintenance/deliverables.md) |
 | 复算项目网络与架构权衡 | [定量案例](docs/cases/maintenance/quantitative.md) |
-| 判断 Skill 的实际执行质量 | [22 个行为场景与评估工具](docs/evaluation.md)、[真实单模型评估](docs/evaluations/2026-12-12-codex.md)，结构检查与行为结果分开报告 |
+| 判断 Skill 的实际执行质量 | [行为场景与评估工具](docs/evaluation.md)、[真实单模型评估](docs/evaluations/2026-12-12-codex.md)，结构检查与行为结果分开报告 |
 | 检查依赖、安装、升级和回滚 | [依赖与本地分发](docs/distribution.md)，支持完整包、独立本体包和按需闭包包 |
 | 维护跨轮状态与交接 | [任务与条件路由契约](orchestration/contracts/README.md)和[教学快照](docs/cases/workflow/task.yaml) |
 | 管理质量、权限和失败改进 | [生命周期与质量治理](docs/governance.md)、[安全规则](docs/security.md)和[优化实施对照](docs/optimization-progress.md) |

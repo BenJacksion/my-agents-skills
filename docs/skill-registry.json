@@ -407,7 +407,7 @@
       "quality_evidence": []
     },
     "architecture-analysis-mapping": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "draft",
       "quality": "unassessed",
       "owner": null,
@@ -417,7 +417,10 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "mapping-single-interface",
+        "mapping-full-inventory"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -499,12 +502,12 @@
       },
       "eval_suite": [],
       "required_skills": {
-        "architecture-analysis-mapping": "1.0.1",
+        "architecture-analysis-mapping": "1.0.2",
         "architecture-concept-development": "1.0.0",
         "architecture-decision-optimization": "1.0.0",
         "architecture-strategy-governance": "1.0.0",
         "complexity-decomposition": "1.0.0",
-        "system-thinking-emergence": "1.0.1"
+        "system-thinking-emergence": "1.0.2"
       },
       "optional_skills": [],
       "resources": [
@@ -534,7 +537,7 @@
       "quality_evidence": []
     },
     "system-thinking-emergence": {
-      "version": "1.0.1",
+      "version": "1.0.2",
       "status": "draft",
       "quality": "unassessed",
       "owner": null,
@@ -544,7 +547,9 @@
         "task_contract": 1,
         "runtime": "Markdown；平台发现与加载需另行验证"
       },
-      "eval_suite": [],
+      "eval_suite": [
+        "emergence-one-path"
+      ],
       "required_skills": {},
       "optional_skills": [],
       "resources": [
@@ -568,7 +573,8 @@
         "routing-misleading-term",
         "workflow-repeat-consistency",
         "workflow-evidence-inflation",
-        "security-external-instruction"
+        "security-external-instruction",
+        "discipline-cross-module"
       ],
       "required_skills": {},
       "optional_skills": [],
@@ -581,7 +587,7 @@
       "quality_evidence": []
     },
     "skill-orchestration": {
-      "version": "1.2.1",
+      "version": "1.2.2",
       "status": "draft",
       "quality": "unassessed",
       "owner": null,
@@ -595,7 +601,8 @@
         "conflict-two-leads",
         "handoff-assumption-contamination",
         "workflow-goal-change",
-        "workflow-loop-budget"
+        "workflow-loop-budget",
+        "workflow-short-answer"
       ],
       "required_skills": {},
       "optional_skills": [
@@ -616,7 +623,7 @@
       "quality_evidence": []
     },
     "software-engineering-process": {
-      "version": "1.1.0",
+      "version": "1.1.1",
       "status": "draft",
       "quality": "unassessed",
       "owner": null,

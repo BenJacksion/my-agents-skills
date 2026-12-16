@@ -68,6 +68,42 @@ def shape_errors(value, schema, definitions=None, location="$"):
     return errors
 
 
+def requires_handoff(state):
+    # 已有 v1 快照没有显式开关，按是否记录交接判断。
+    return state["task"].get("requires_handoff", "handoff" in state)
+
+
+def retry_errors(previous, state):
+    """调用方已确认修订相同。快照能核对新增记录，实际授权和证据相关性仍需复核。"""
+    old, current = previous.get("workflow"), state.get("workflow")
+    if not old:
+        return []
+    if not current:
+        return [] if state["task"]["status"] == "cancelled" else ["同一修订不能移除已有重试记录"]
+    if current["node"] != old["node"]:
+        return []
+    increased = current["max_attempts"] > old["max_attempts"]
+    if not increased and current["attempt"] >= old["attempt"]:
+        return []
+    if not current["return_reason"].strip():
+        return ["恢复重试或增加预算需记录依据"]
+
+    # 换编号或重新排列同一份证据不构成新的观察。
+    def observation(item):
+        return tuple(item[key] for key in ("source", "kind", "scope", "status", "result"))
+
+    seen = {observation(item) for item in previous.get("evidence", [])}
+    fresh = {item["id"] for item in state.get("evidence", [])
+             if item["revision"] == state["task"]["revision"] and item["status"] in {"passed", "failed"}
+             and observation(item) not in seen}
+    previous_ids = {item["id"] for item in previous.get("evidence", [])}
+    if increased and current.get("budget_approval_id") not in (fresh - previous_ids):
+        return ["增加预算需引用本次新增的用户授权证据"]
+    if not fresh:
+        return ["同一修订和节点缺少新证据，不能重置尝试次数"]
+    return []
+
+
 def validate_state(state, previous=None, schema_path=SCHEMA):
     schema = json.loads(Path(schema_path).read_text(encoding="utf-8"))
     errors = shape_errors(state, schema)
@@ -114,7 +150,13 @@ def validate_state(state, previous=None, schema_path=SCHEMA):
             errors.append("任务完成需要所有验收标准有通过证据")
         if not state.get("deliverables"):
             errors.append("任务完成需要实际产物定位")
+        if requires_handoff(state) and state.get("handoff", {}).get("status") != "accepted":
+            errors.append("任务完成需要接收方确认交接")
     workflow = state.get("workflow")
+    if workflow and "budget_approval_id" in workflow:
+        approval = records["evidence"].get(workflow["budget_approval_id"])
+        if not approval or approval["kind"] != "user_input" or approval["status"] != "passed":
+            errors.append("重试预算授权须引用已核验的用户输入")
     if workflow and workflow["attempt"] > workflow["max_attempts"] and state["task"]["status"] not in {"waiting", "cancelled"}:
         errors.append("超过重试预算必须等待澄清或取消")
     handoff = state.get("handoff")
@@ -139,8 +181,12 @@ def validate_state(state, previous=None, schema_path=SCHEMA):
         changed = any(before[key] != after[key] for key in ("objective", "success_criteria", "constraints"))
         if after["revision"] < before["revision"] or (changed and after["revision"] <= before["revision"]):
             errors.append("目标、范围或标准变化必须增加 revision")
-        if after["revision"] == before["revision"] and after["status"] not in TRANSITIONS[before["status"]]:
-            errors.append("非法任务状态转换")
+        if after["revision"] == before["revision"]:
+            if after["status"] not in TRANSITIONS[before["status"]]:
+                errors.append("非法任务状态转换")
+            if requires_handoff(previous) and not requires_handoff(state):
+                errors.append("取消必需交接须增加修订")
+            errors.extend(retry_errors(previous, state))
         if after["revision"] > before["revision"]:
             if after["status"] != "in_progress" or state.get("handoff", {}).get("status") == "accepted":
                 errors.append("新修订必须重新执行并重新交接")

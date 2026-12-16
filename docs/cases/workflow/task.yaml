@@ -6,6 +6,7 @@ task:
   revision: 1
   status: in_progress
   owner: 当前阶段负责人
+  requires_handoff: true
   success_criteria:
     - 应用设计接收方确认输入足够
   constraints:

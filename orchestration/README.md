@@ -22,7 +22,7 @@
 
 - [software-engineering-process Skill](skills/software-engineering-process/SKILL.md)
 - [skill-orchestration Skill](skills/skill-orchestration/SKILL.md)：跨 Skill 的选择、依赖调度、交接和质量门
-- [engineering-task-discipline Skill](skills/engineering-task-discipline/SKILL.md)：跨阶段的任务澄清、最小修改和验证约束
+- [engineering-task-discipline Skill](skills/engineering-task-discipline/SKILL.md)：制定执行约束和验收标准，或协调跨模块范围与验证。普通局部变更沿用项目规范
 - [ontology-modeling 能力域](../domains/ontology-modeling/README.md)：语义建模、映射和本体验证的专项入口
 - [能力目录](capability-catalog.md)
 - [Agent 契约](agent-contracts.md)

@@ -114,6 +114,9 @@
           "type": "string",
           "minLength": 1
         },
+        "requires_handoff": {
+          "type": "boolean"
+        },
         "success_criteria": {
           "type": "array",
           "items": {
@@ -473,6 +476,10 @@
         "max_attempts": {
           "type": "integer",
           "minimum": 1
+        },
+        "budget_approval_id": {
+          "type": "string",
+          "minLength": 1
         },
         "return_reason": {
           "type": "string"
